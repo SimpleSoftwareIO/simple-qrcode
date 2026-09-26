@@ -1,8 +1,9 @@
-[![Build Status](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode.svg?branch=master)](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode) [![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Latest Unstable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/unstable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+[![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+
+#### [English](../en/README.md) | [Deutsch](../de/README.md) | [Español](README.md) | [Français](../fr/README.md) | [Italiano](../it/README.md) | [Português](../pt-br/README.md) | [Русский](../ru/README.md) | [日本語](../ja/README.md) | [한국어](../kr/README.md) | [हिंदी](../hi/README.md) | [简体中文](../zh-cn/README.md) | [العربية](../ar/README.md)
 
 
 - [Introducción](#docs-introduction)
-- [Traducciones](#docs-translations)
 - [Configuración](#docs-configuration)
 - [Ideas Simples](#docs-ideas)
 - [Uso](#docs-usage)
@@ -14,39 +15,23 @@
 ## Introducción
 Simple QrCode es un empaquetador de fácil uso para el popular framework Laravel basado en el gran trabajo proporcionado por [Bacon/BaconQrCode](https://github.com/Bacon/BaconQrCode).  Hemos creado una interfaz que es familiar y fácil de usar para los usuarios de Laravel.
 
-<a id="docs-translations"></a>
-## Traducciones
-Estamos buscando usuarios que hablen Árabe, Francés, Coreano o Japonés para traducir este documento.  Porfavor cread una pull request si podeis ayudar con una traducción!
+![Ejemplo 1](../imgs/example-1.png) ![Ejemplo 2](../imgs/example-2.png)
 
 <a id="docs-configuration"></a>
 ## Configuración
 
 #### Composer
 
-Primero, añadir el paquete Simple QrCode en su `require` en su archivo `composer.json`:
+Ejecuta `composer require simplesoftwareio/simple-qrcode "~4"` para instalar el paquete.
 
-	"require": {
-		"simplesoftwareio/simple-qrcode": "~2"
-	}
-
-Luego, ejecutar el comando `composer update`.
-
-#### Service Provider
-
-###### Laravel <= 5.4
-Registrar `SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class` en su `config/app.php` dentro del array `providers`.
-
-#### Aliases
-
-###### Laravel <= 5.4
-Finalmente, registrar `'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class` en su archivo de configuración `config/app.php` dentro del array `aliases`.
+En aplicaciones Laravel con el descubrimiento de paquetes activado, el proveedor de servicios y el alias de la fachada se registran automáticamente.
 
 <a id="docs-ideas"></a>
 ## Ideas Simples
 
-#### Print View
+#### Vista de impresión
 
-Uno de los principales usos de este paquete es la posibilidad de disponer QrCodes en todas nuestras print views.  Esto permite a nuestros usuarios volver a la página original después de imprimir simplemente escaneando el código.  Todo esto es posible añadiendo lo siguiente en nuestro archivo `footer.blade.php´.
+Uno de los principales usos de este paquete es la posibilidad de disponer QrCodes en todas nuestras print views.  Esto permite a nuestros usuarios volver a la página original después de imprimir simplemente escaneando el código.  Todo esto es posible añadiendo lo siguiente en nuestro archivo `footer.blade.php`.
 
 	<div class="visible-print text-center">
 		{!! QrCode::size(100)->generate(Request::url()); !!}
@@ -65,13 +50,21 @@ Puedes incorporar un código Qr en un e-mail para permitir a los usuarios un ág
 
 #### Uso Básico
 
+Importa la fachada antes de usar los ejemplos:
+
+```php
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+```
+
 Usar el QrCode Generator es muy simple.  La sintaxis más básica es:
 
 	QrCode::generate('Transfórmame en un QrCode!');
 
 Esto creara un código que diga "Transfórmame en un QrCode!"
 
-#### Generate
+![Ejemplo de QrCode](../imgs/make-me-into-a-qrcode.png)
+
+#### Generar
 
 `Generate` se usa para crear el QrCode.
 
@@ -79,7 +72,7 @@ Esto creara un código que diga "Transfórmame en un QrCode!"
 
 >Atención! Este método debe de ser usado el último si se usa dentro de una cadena de comandos (chain).
 
-`Generate` por defecto devolverá un string de una imagen SVG.  Puedes imprimirla directamente en un navegador moderno con el sistema Blade de Laravel con el siguiente código:
+`generate` produce por defecto una imagen SVG. Si recibe un `$filename` no vacío, escribe la imagen en esa ruta y no devuelve ningún valor. En caso contrario, devuelve un `Illuminate\Support\HtmlString` siempre que esa clase exista, incluso fuera de Laravel; si no existe, devuelve una cadena. Puedes imprimir el resultado directamente en Blade:
 
 	{!! QrCode::generate('Transfórmame en un QrCode!'); !!}
 
@@ -91,33 +84,90 @@ El método `generate` tiene un segundo parámetro que aceptará un nombre de arc
 
 >QrCode Generator por defecto devolverá una imagen SVG.
 
->Atención! El método `format` tiene que ser usado antes que cualquier opción de formato como `size`, `color`, `backgroundColor`, o `margin`.
+Actualmente hay tres formatos compatibles: PNG, EPS y SVG. Para cambiar el formato usa el siguiente código:
 
-Actualmente hay 3 formatos compatibles; PNG, EPS, and SVG.  Para cambiar el formato usa el siguiente código:
+	QrCode::format('png')->generate('Contenido del QR');
+	QrCode::format('eps')->generate('Contenido del QR');
+	QrCode::format('svg')->generate('Contenido del QR');
 
-	QrCode::format('png');  //Devolvera una imagen PNG
-	QrCode::format('eps');  //Devolvera una imagen EPS
-	QrCode::format('svg');  //Devolvera una imagen SVG
+> Para generar PNG es necesaria la extensión PHP `imagick`.
 
 #### Cambio de Tamaño
 
->QrCode Generator devolverá por defecto el tamaño de píxels mínimo para crear el QrCode.
+>El tamaño predeterminado es de 100 píxeles.
 
 Puedes cambiar el tamaño de un QrCode usando el método `size`. Simplemente especifica el tamaño deseado en píxels usando el siguiente código:
 
 	QrCode::size(100);
 
+![200 píxeles](../imgs/200-pixels.png) ![250 píxeles](../imgs/250-pixels.png)
+
 #### Cambio de Color  
 
 >Presta atención al cambiar el color de un QrCode.  Algunos lectores tienen dificultades al leer QrCodes en color.
 
-Todos los colores deben ser expresados en RGB (Red Green Blue).  Puedes cambiar el color del QrCode usando el siguiente código:
+Los colores se expresan en RGB, con un canal alfa opcional. Puedes cambiar el color del QrCode usando el siguiente código:
 
-	QrCode::color(255,0,255);
+	QrCode::color(255, 0, 0);
+	QrCode::color(255, 0, 0, 25);
+
+![QR rojo](../imgs/red-qrcode.png) ![QR rojo transparente](../imgs/red-25-transparent.png)
 
 Para cambiar el color del fondo usamos:
 
-	QrCode::backgroundColor(255,255,0);
+	QrCode::backgroundColor(255, 0, 0);
+	QrCode::backgroundColor(255, 0, 0, 25);
+
+![Fondo rojo](../imgs/red-background.png) ![Fondo rojo transparente](../imgs/red-25-transparent-background.png)
+
+#### Degradado `(int $startRed, int $startGreen, int $startBlue, int $endRed, int $endGreen, int $endBlue, string $type)`
+
+El método `gradient` aplica un degradado de primer plano. Se admiten los tipos siguientes:
+
+| Tipo | Ejemplo |
+| --- | --- |
+| `vertical` | ![Vertical](../imgs/vertical.png) |
+| `horizontal` | ![Horizontal](../imgs/horizontal.png) |
+| `diagonal` | ![Diagonal](../imgs/diagonal.png) |
+| `inverse_diagonal` | ![Diagonal inverso](../imgs/inverse_diagonal.png) |
+| `radial` | ![Radial](../imgs/radial.png) |
+
+	QrCode::gradient(255, 0, 0, 0, 0, 255, 'vertical')->generate('Contenido del QR');
+
+#### Color de los ojos
+
+`eyeColor` permite ajustar por separado el color interior y exterior de cada ojo (`0`, `1` o `2`):
+
+	QrCode::eyeColor(0, 255, 255, 255, 0, 0, 0)->generate('Contenido del QR');
+
+| Ojo | Ejemplo |
+| --- | --- |
+| `0` | ![Ojo 0](../imgs/eye-0.png) |
+| `1` | ![Ojo 1](../imgs/eye-1.png) |
+| `2` | ![Ojo 2](../imgs/eye-2.png) |
+
+#### Estilo de los módulos `(string $style, float $size = 0.5)`
+
+`style` acepta `square`, `dot` y `round`; el segundo parámetro ajusta el tamaño de los puntos o el redondeo.
+
+	QrCode::style('dot')->generate('Contenido del QR');
+
+| Estilo | Ejemplo |
+| --- | --- |
+| `square` | ![Cuadrado](../imgs/200-pixels.png) |
+| `dot` | ![Puntos](../imgs/dot.png) |
+| `round` | ![Redondeado](../imgs/round.png) |
+
+#### Estilo de los ojos `(string $style)`
+
+Para los ojos se admiten `square` y `circle`, mediante el método `eye`:
+
+	QrCode::eye('circle')->generate('Contenido del QR');
+
+| Estilo | Ejemplo |
+| --- | --- |
+| `square` | ![Cuadrado](../imgs/200-pixels.png) |
+| `circle` | ![Circular](../imgs/circle-eye.png) |
 
 #### Cambio de Márgenes
 
@@ -142,9 +192,9 @@ Las siguientes opciónes son compatibles con el método de `errorCorrection`.
 
 >Cuanto más corrección de error se usa; el QrCode aumenta y puede almacenar menos datos. Para saber más sobre [corrección de error](http://en.wikipedia.org/wiki/QR_code#Error_correction).
 
-#### Encoding
+#### Codificación
 
-Para cambiar la codificación de carácteres que se usa para crear un QrCode.  Por defecto `ISO-8859-1` está seleccionado.  Para saber más sobre [codificación de carácteres](http://en.wikipedia.org/wiki/Character_encoding) You can change this to any of the following:
+La codificación predeterminada de caracteres es `ISO-8859-1`. Para saber más, consulta [codificación de caracteres](http://en.wikipedia.org/wiki/Character_encoding). Puedes cambiarla así:
 
 	QrCode::encoding('UTF-8')->generate('Transfórmame en un QrCode con símbolos especiales ♠♥!!');
 
@@ -179,45 +229,45 @@ Para cambiar la codificación de carácteres que se usa para crear un QrCode.  P
 
 >Un error de `Could not encode content to ISO-8859-1` significa que se esta usando una codificación de carácteres incorrecta.  Recomendamos `UTF-8` si no está seguro.
 
-#### Merge
+#### Integrar una imagen
 
 El método `merge` une una imagen con un QrCode.  Normalmente se usa para añadir logos en un QrCode.
 
-	QrCode::merge($filename, $percentage, $absolute);
+	QrCode::format('png')->errorCorrection('H')->merge('/public/path-to-image.png')->generate('Contenido del QR');
 	
 	//Genera un QrCode con una imagen en el centro.
-	QrCode::format('png')->merge('path-to-image.png')->generate();
+	QrCode::format('png')->errorCorrection('H')->merge('/public/path-to-image.png')->generate('Contenido del QR');
 	
 	//Genera un QrCode con una imagen en el centro.  La imagen ocupa un 30% del QrCode.
-	QrCode::format('png')->merge('path-to-image.png', .3)->generate();
+	QrCode::format('png')->merge('/public/path-to-image.png', .3)->generate('Contenido del QR');
 	
 	//Genera un QrCode con una imagen en el centro.  La imagen ocupa un 30% del QrCode.
-	QrCode::format('png')->merge('http://www.google.com/someimage.png', .3, true)->generate();
+	QrCode::format('png')->merge(public_path('path-to-image.png'), .3, true)->generate('Contenido del QR');
 
 >El método `merge` sólo es compatible con PNG de momento.
->El path del archivo es relativo al path de la app si `$absolute` equivale a `false`.  Cambia esta variable a `true` para usar paths absolutos.
+>Si existe `base_path()` y `$absolute` es `false`, `merge` lee el archivo desde `base_path().$filepath`; comienza la ruta con una barra (por ejemplo, `'/public/logo.png'`) para que sea relativa a la raíz de la aplicación Laravel. En los demás casos, se usa la ruta tal como se proporcionó.
 
 >Se debería usar un nivel alto de corrección de error al usar `merge` para asegurarse que el QrCode se sigue podiendo leer.  Recomendamos usar `errorCorrection('H')`.
 
-![Merged Logo](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/merged-qrcode.png?raw=true)
+![Logo integrado](../imgs/merged-qrcode.png)
 
-#### Merge Binary String
+#### Integrar una cadena binaria
 
 El método `mergeString` se puede usar para conseguir el mismo resultado que con `merge`, con la diferencia que permite proveer una representación en string del archivo en vez de el filepath. Ésto es útil al trabajar con el `Storage` facade. Su interfaz es muy similar a la de `merge`. 
 
-	QrCode::mergeString(Storage::get('path/to/image.png'), $percentage);
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate('Contenido del QR');
 	
 	//Genera un QrCode con una imagen en el centro.
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate('Contenido del QR');
 	
 	//Genera un QrCode con una imagen en el centro.  La imagen ocupa un 30% del QrCode.
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate('Contenido del QR');
 
 >Igual que con `merge`, sólo PNG de momento. Lo mismo que con el nivel de corrección de error, alto nivel está recomendado.
 
 #### Uso Avanzado
 
-Todos los métodos soportan chaining.  El método `generate` tiene que ser el último y cualquier cambio de `format` tiene que ser llamado primero. Por ejemplo:
+Todos los métodos soportan llamadas encadenadas. El método `generate` debe ser el último. Por ejemplo:
 
 	QrCode::size(250)->color(150,90,10)->backgroundColor(10,14,244)->generate('Transfórmame en un QrCode!');
 	QrCode::format('png')->size(399)->color(40,40,40)->generate('Transfórmame en un QrCode!');
@@ -231,19 +281,30 @@ Puedes mostrar una imagen PNG sin guardar el archivo usando una string y eligien
 
 #### Qué son los helpers?
 
-Los helpers son una manera fácil de crear QrCodes que causan que causan una acción en el lector al escanear.  
+Los helpers facilitan la creación de QrCodes que desencadenan una acción al escanearlos.
 
-#### E-Mail
+#### Bitcoin
+
+El helper `BTC` crea un código para solicitar un pago en bitcoin; admite una dirección, una cantidad y opciones adicionales:
+
+	QrCode::BTC('bitcoin address', 0.334);
+	QrCode::size(500)->BTC('address', 0.0034, [
+		'label' => 'mi etiqueta',
+		'message' => 'mi mensaje',
+		'returnAddress' => 'https://example.com/return'
+	]);
+
+#### Correo electrónico
 
 Este helper genera un QrCode de e-mail que es capaz de rellenar dirección e-mail, asunto, y el cuerpo del e-mail.
 
 	QrCode::email($to, $subject, $body);
 	
 	//Rellena la dirección
-	QrCode::email('foo@bar.com');
+	QrCode::email('user@example.com');
 	
 	//Rellena la dirección, el asunto y el cuerpo.
-	QrCode::email('foo@bar.com', 'This is the subject.', 'This is the message body.');
+	QrCode::email('user@example.com', 'Asunto del mensaje.', 'Cuerpo del mensaje.');
 	
 	//Solo rellena el asunto y el cuerpo del e-mail.
 	QrCode::email(null, 'This is the subject.', 'This is the message body.');
@@ -256,7 +317,7 @@ Este helper genera una latitude y una longitude que un teléfono puede leer y ab
 	
 	QrCode::geo(37.822214, -122.481769);
 	
-#### Phone Number
+#### Número de teléfono
 
 Este helper genera un QrCode que puede ser escaneado y llama a un número de teléfono.
 
@@ -309,33 +370,33 @@ Este helpers crea QrCodes que conectan un teléfono a una red WiFI.
 >WiFi scanning no es compatible con productos Apple.
 
 <a id="docs-common-usage"></a>
-##Uso común de QrCode
+## Uso común de QrCode
 
 Puedes usar un prefijo de la tabla dentro de la sección `generate` para crear un QrCode que almacene informacion avanzada:
 
-	QrCode::generate('http://www.simplesoftware.io');
+	QrCode::generate('https://example.com');
 
 
-| Usage | Prefix | Example |
+| Uso | Prefijo | Ejemplo |
 | --- | --- | --- |
-| Website URL | http:// | http://www.simplesoftware.io |
-| Secured URL | https:// | https://www.simplesoftware.io |
-| E-mail Address | mailto: | mailto:support@simplesoftware.io |
-| Phone Number | tel: | tel:555-555-5555 |
-| Text (SMS) | sms: | sms:555-555-5555 |
-| Text (SMS) With Pretyped Message | sms: | sms::I am a pretyped message |
-| Text (SMS) With Pretyped Message and Number | sms: | sms:555-555-5555:I am a pretyped message |
-| Geo Address | geo: | geo:-78.400364,-85.916993 |
-| MeCard | mecard: | MECARD:Simple, Software;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:support@simplesoftware.io; |
-| VCard | BEGIN:VCARD | [See Examples](https://en.wikipedia.org/wiki/VCard) |
+| URL de sitio web | http:// | http://example.com |
+| URL segura | https:// | https://example.com |
+| Correo electrónico | mailto: | mailto:user@example.com |
+| Número de teléfono | tel: | tel:555-555-5555 |
+| Mensaje de texto (SMS) | sms: | sms:555-555-5555 |
+| SMS con mensaje predefinido | sms: | sms::Mensaje predefinido |
+| SMS con mensaje y número | sms: | sms:555-555-5555:Mensaje predefinido |
+| Coordenadas geográficas | geo: | geo:-78.400364,-85.916993 |
+| MeCard | mecard: | MECARD:Example, User;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:user@example.com; |
+| VCard | BEGIN:VCARD | [Ver ejemplos](https://en.wikipedia.org/wiki/VCard) |
 | Wifi | wifi: | wifi:WEP/WPA;SSID;PSK;Hidden(True/False) |
 
 <a id="docs-outside-laravel"></a>
-##Uso fuera de Laravel
+## Uso fuera de Laravel
 
-Puedes usar este paquete fuera de Laravel instanciando una nueva clase `BaconQrCodeGenerator`.
+Puedes usar este paquete fuera de Laravel instanciando la clase `Generator`.
 
-	use SimpleSoftwareIO\QrCode\BaconQrCodeGenerator;
+	use SimpleSoftwareIO\QrCode\Generator;
 
-	$qrcode = new BaconQrCodeGenerator;
+	$qrcode = new Generator;
 	$qrcode->size(500)->generate('Crea un QrCode sin Laravel!');

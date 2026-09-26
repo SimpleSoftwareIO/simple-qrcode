@@ -9,6 +9,4 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities responsibility by emailing `security@simplesoftware.io.`
-
-We will fix the vulnerability privately, push a new release, and then go public with the notification.  
+Please [report security vulnerabilities privately](https://github.com/SimpleSoftwareIO/simple-qrcode/security/advisories/new).
