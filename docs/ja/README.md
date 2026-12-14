@@ -1,10 +1,11 @@
-[![Build Status](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode.svg?branch=master)](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode) [![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Latest Unstable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/unstable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+> [!IMPORTANT]
+> This guide covers Simple QrCode 4, which is retired and will receive no further releases. The package is now [defectivecode/qrcode](https://github.com/DefectiveCode/qrcode), and its documentation is at [defectivecode.com](https://www.defectivecode.com/packages/qrcode/en). The [upgrade guide](https://github.com/DefectiveCode/qrcode/blob/main/UPGRADE.md) covers the move.
 
-#### [Deutsch](http://www.simplesoftware.io/#/docs/simple-qrcode/de) | [Español](http://www.simplesoftware.io/#/docs/simple-qrcode/es) | [Français](http://www.simplesoftware.io/#/docs/simple-qrcode/fr) | [Italiano](http://www.simplesoftware.io/#/docs/simple-qrcode/it) | [Português](http://www.simplesoftware.io/#/docs/simple-qrcode/pt-br) | [Русский](http://www.simplesoftware.io/#/docs/simple-qrcode/ru) | [日本語](http://www.simplesoftware.io/#/docs/simple-qrcode/ja) | [한국어](http://www.simplesoftware.io/#/docs/simple-qrcode/kr) | [हिंदी](http://www.simplesoftware.io/#/docs/simple-qrcode/hi) | [简体中文](http://www.simplesoftware.io/#/docs/simple-qrcode/zh-cn) | [العربية](https://www.simplesoftware.io/#/docs/simple-qrcode/ar)
+[![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+
+#### [English](../en/README.md) | [Deutsch](../de/README.md) | [Español](../es/README.md) | [Français](../fr/README.md) | [Italiano](../it/README.md) | [Português](../pt-br/README.md) | [Русский](../ru/README.md) | [日本語](../ja/README.md) | [한국어](../kr/README.md) | [हिंदी](../hi/README.md) | [简体中文](../zh-cn/README.md) | [العربية](../ar/README.md)
 
 - [イントロダクション](#docs-introduction)
-- [アップグレードガイド](#docs-upgrade)
-- [翻訳](#docs-translations)
 - [設定](#docs-configuration)
 - [簡単な使い方](#docs-ideas)
 - [使い方](#docs-usage)
@@ -16,37 +17,7 @@
 ## イントロダクション
 Simple QrCode は [Bacon/BaconQrCode](https://github.com/Bacon/BaconQrCode) を元に作られた 人気のあるLaravelフレームワークで簡単に使う事のできるラッパーです。Laravelユーザーになじみのある使い方ができるように開発されました。
 
-![Example 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-1.png?raw=true) ![Example 2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-2.png?raw=true)
-
-<a id="docs-translations"></a>
-## 翻訳
-この文書の翻訳を手伝ってくれるアラビア語、スペイン語、フランス語、韓国語、日本語を話すユーザーを探しています。 翻訳が可能な場合はプルリクエストを作成してください。
-
-We are looking for users who speak Arabic, Spanish, French, Korean or Japanese to help translate this document.  Please create a pull request if you are able to make a translation!
-
-<a id="docs-upgrade"></a>
-## アップグレード
-
-v2とv3からのアップデートは、`composer.json`ファイル内のバージョン指定を`~4`に変更してください。
-
-PNG形式の画像を生成する場合は、**必ず**`imagick` PHP拡張をインストールしてください。
-
-#### v4
-
-> 4.1.0を作成するときのミスで、後方互換性が失われる変更がmasterブランチに入りました。
-> `generate`メソッドは現在は `Illuminate\Support\HtmlString` のインスタンスを返します。
-> 詳細は https://github.com/SimpleSoftwareIO/simple-qrcode/issues/205 を参照してください。
-
-v3での読み込みに関する問題を引き起こすLaravelファサードの問題がありました。
-この問題を解決するためには、後方互換性が失われる変更を加える必要があり、v4がリリースされるに至った経緯があります。
-v2からのアップグレードの場合は既存コードの変更は必要ありません。
-以下の説明はv3ユーザー向けです。
-
-全ての`QrCode`ファサードへの参照は以下のように変更する必要があります:
-
-```
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-```
+![Example 1](../imgs/example-1.png) ![Example 2](../imgs/example-2.png)
 
 <a id="docs-configuration"></a>
 ## 設定
@@ -55,7 +26,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 `composer require simplesoftwareio/simple-qrcode "~4"` を実行してパッケージを追加します。
 
-Laravelが自動的に必要なパッケージをインストールします。
+Laravelアプリケーションでパッケージディスカバリーが有効な場合、サービスプロバイダーとファサードのエイリアスは自動的に登録されます。
 
 <a id="docs-ideas"></a>
 ## 簡単な使い方
@@ -82,13 +53,17 @@ Laravelが自動的に必要なパッケージをインストールします。
 
 #### 基本的な使い方
 
+Laravelでは以下のファサードを読み込みます。
+
+	use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
 使い方はとても簡単です。 最も基本的な構文は次のとおりです。
 
 	QrCode::generate('Make me into a QrCode!');
 
 これで「Make me into a QrCode!」というQRコードが作成されます。
 
-![QRコード生成例](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/make-me-into-a-qrcode.png?raw=true)
+![QRコード生成例](../imgs/make-me-into-a-qrcode.png)
 
 #### 生成する
 
@@ -98,7 +73,7 @@ Laravelが自動的に必要なパッケージをインストールします。
 
 >要注意： チェーン内で使用する場合は、このメソッドを最後に呼び出す必要があります。
 
-`generate`はデフォルトで SVG イメージ文字列を返します。
+`generate`はデフォルトでSVG画像を生成します。空でない`$filename`を指定すると、そのパスに画像を書き込み、値を返しません。指定しない場合、`Illuminate\Support\HtmlString`クラスが存在すればLaravelの外でもそのインスタンスを返し、存在しなければ文字列を返します。
 Laravel Blade に以下の様に書くことで モダンなブラウザに表示することができます。
 
 	{!! QrCode::generate('Make me into a QrCode!'); !!}
@@ -107,18 +82,18 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 	QrCode::generate('Make me into a QrCode!', '../public/qrcodes/qrcode.svg');
 
-#### フォーマットを変える `(string$ format)`
+#### フォーマットを変える `(string $format)`
 
 >QrCode Generator のデフォルトフォーマットはSVGイメージです。
-
->要注意: `format`メソッドは` size`、 `color`、` backgroundColor`、 `margin`のような他のフォーマットオプションの前に呼ばれなければなりません。
 
 現在PNG、EPS、およびSVGの 3つのフォーマットがサポートされています。
 フォーマットを変更するには、次のコードを使用します。
 
-	QrCode::format('png');  //Will return a PNG image
-	QrCode::format('eps');  //Will return a EPS image
-	QrCode::format('svg');  //Will return a SVG image
+	QrCode::format('png')->generate('Make me into a QrCode!');
+	QrCode::format('eps')->generate('Make me into a QrCode!');
+	QrCode::format('svg')->generate('Make me into a QrCode!');
+
+> PNG画像の生成には`imagick` PHP拡張が必要です。
 
 #### サイズの変更 `(int $size)`
 
@@ -132,22 +107,23 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 >要注意 色を変えるときには注意してください。QrCodeの読み込みが難しくなる 色が有ります。
 
-すべての色はRGB (Red Green Blue)で表現する必要があります。 次のようにしてQrCodeの色を変更できます:
+色はRGBA (赤・緑・青・アルファ)で指定します。次のようにしてQrCodeの色を変更できます:
 
-	QrCode::color(255,0,255);
+	QrCode::color(255, 0, 0);
+	QrCode::color(255, 0, 0, 25);
 
-背景色の変更もサポートされており、同じ方法で表現できます。
+![赤のQRコード](../imgs/red-qrcode.png) ![透明な赤のQRコード](../imgs/red-25-transparent.png)
 
-	QrCode::backgroundColor(255,255,0);
+背景色も同じように変更できます。
 
 #### 背景色の変更 `(int $red, int $green, int $blue, int $alpha = null)`
 
-`backgroudColor`メソッドを呼び出すことでQRコードの背景色を変更できます。
+`backgroundColor`メソッドを呼び出すことでQRコードの背景色を変更できます。
 
 	QrCode::backgroundColor(255, 0, 0); // 赤が背景色のQRコード
-	QrCode::backgroundColor(255, 0, 0, 25); // 透明度25%で赤が背景色のQRコード
+	QrCode::backgroundColor(255, 0, 0, 25);
 
-![赤が背景色のQRコード](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-background.png?raw=true) ![赤が背景色で透過なQRコード](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-25-transparent-background.png?raw=true)
+![赤が背景色のQRコード](../imgs/red-background.png) ![赤が背景色で透過なQRコード](../imgs/red-25-transparent-background.png)
 
 #### グラデーション `(int $startRed, int $startGreen, int $startBlue, int $endRed, int $endGreen, int $endBlue, string $type)`
 
@@ -157,11 +133,11 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 | タイプ                | 例                                                                                                                                    |
 |--------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `vertical`         | ![Vertical](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/vertical.png?raw=true)                 |
-| `horizontal`       | ![Horizontal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/horizontal.png?raw=true)             |
-| `diagonal`         | ![Diagonal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/diagonal.png?raw=true)                 |
-| `inverse_diagonal` | ![Inverse Diagonal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/inverse_diagonal.png?raw=true) |
-| `radial`           | ![Radial](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/radial.png?raw=true)                     |
+| `vertical`         | ![Vertical](../imgs/vertical.png)                 |
+| `horizontal`       | ![Horizontal](../imgs/horizontal.png)             |
+| `diagonal`         | ![Diagonal](../imgs/diagonal.png)                 |
+| `inverse_diagonal` | ![Inverse Diagonal](../imgs/inverse_diagonal.png) |
+| `radial`           | ![Radial](../imgs/radial.png)                     |
 
 #### 切り出しシンボル色 `(int $eyeNumber, int $innerRed, int $innerGreen, int $innerBlue, int $outterRed = 0, int $outterGreen = 0, int $outterBlue = 0)`
 
@@ -171,9 +147,9 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 | シンボル番号 | 例                                                                                                               |
 |--------|-----------------------------------------------------------------------------------------------------------------|
-| `0`    | ![Eye 0](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-0.png?raw=true)  |
-| `1`    | ![Eye 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-1.png?raw=true)  |
-| `2`    | ![Eye  2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-2.png?raw=true) |
+| `0`    | ![Eye 0](../imgs/eye-0.png)  |
+| `1`    | ![Eye 1](../imgs/eye-1.png)  |
+| `2`    | ![Eye  2](../imgs/eye-2.png) |
 
 
 #### スタイル `(string $style, float $size = 0.5)`
@@ -186,9 +162,9 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 | スタイル     | 例                                                                                                                    |
 |----------|----------------------------------------------------------------------------------------------------------------------|
-| `square` | ![Square](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `dot`    | ![Dot](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/dot.png)                    |
-| `round`  | ![Round](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/round.png?raw=true)       |
+| `square` | ![Square](../imgs/200-pixels.png) |
+| `dot`    | ![Dot](../imgs/dot.png)                    |
+| `round`  | ![Round](../imgs/round.png)       |
 
 #### 切り出しシンボルのスタイル `(string $style)`
 
@@ -198,8 +174,8 @@ Laravel Blade に以下の様に書くことで モダンなブラウザに表�
 
 | スタイル     | 例                                                                                                                    |
 |----------|----------------------------------------------------------------------------------------------------------------------|
-| `square` | ![Square](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `circle` | ![Circle](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/circle-eye.png?raw=true) |
+| `square` | ![Square](../imgs/200-pixels.png) |
+| `circle` | ![Circle](../imgs/circle-eye.png) |
 
 #### マージンの変更 `(int $margin)`
 
@@ -267,30 +243,30 @@ QRコードの生成に使われる文字コードを変更します。デフォ
 `merge`メソッドはQRコードの上に画像を重ね合わせます。この機能は主にQRコードの中にロゴなどを配置する目的で使われます。
 
     //中央に画像を配置したQRコードを生成します
-	QrCode::format('png')->merge('path-to-image.png')->generate();
+	QrCode::format('png')->errorCorrection('H')->merge('/public/path-to-image.png')->generate('Make me into a QrCode!');
 	
     //中央に画像を配置したQRコードを生成します。配置された画像は最大でQRコードの大きさの30%になります。
-	QrCode::format('png')->merge('path-to-image.png', .3)->generate();
+	QrCode::format('png')->merge('/public/path-to-image.png', .3)->generate('Make me into a QrCode!');
 	
     //中央に画像を配置したQRコードを生成します。配置された画像は最大でQRコードの大きさの30%になります。
-	QrCode::format('png')->merge('http://www.google.com/someimage.png', .3, true)->generate();
+	QrCode::format('png')->merge(public_path('path-to-image.png'), .3, true)->generate('Make me into a QrCode!');
 
 > `merge`メソッドは現在のところPNGファイルのみをサポートしています。
-> 引数`$absolute`が`false`の場合はファイルパスはプロジェクトルートからの相対パスとして認識されます。絶対パスで指定する場合は`true`を指定してください。
+> `base_path()`が利用でき、`$absolute`が`false`の場合、`merge`は`base_path().$filepath`からファイルを読み込みます。Laravelのアプリのベースパスからの相対指定には、上の例や`'/public/logo.png'`のようにスラッシュから始めてください。それ以外の場合、渡したパスがそのまま使われます。
 
 > `merge`メソッドを使用して画像を重ねているときでもQRコードを読み取れるようにするために、エラー訂正レベルも高くするべきです。`errorCorrection('H')`の使用を推奨します。
 
-![ロゴを重ねた状態のサンプル](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/merged-qrcode.png?raw=true)
+![ロゴを重ねた状態のサンプル](../imgs/merged-qrcode.png)
 
 #### バイナリ文字列による重ね合わせ `(string $content, float $percentage = .2)`
 
 `mergeString`メソッドは、ファイルを指定する代わりにバイナリ文字列を受け取る点を除いては`merge`メソッドと同様の挙動になります。
 
 	// 中央に画像を配置したQRコードを生成します
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate('Make me into a QrCode!');
 	
 	// 中央に画像を配置したQRコードを生成します。配置された画像は最大でQRコードの大きさの30%になります。
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate('Make me into a QrCode!');
 
 > `merge`メソッドと同様に、現時点ではPNG形式のみサポートしています。エラー訂正についても同様にHレベルを推奨します。
 
@@ -325,7 +301,7 @@ QRコードの生成に使われる文字コードを変更します。デフォ
 	QrCode::size(500)->BTC('address', 0.0034, [
         'label' => 'my label',
         'message' => 'my message',
-        'returnAddress' => 'https://www.returnaddress.com'
+        'returnAddress' => 'https://example.com/return'
     ]);
 
 #### Eメール
@@ -335,10 +311,10 @@ QRコードの生成に使われる文字コードを変更します。デフォ
 	QrCode::email($to, $subject, $body);
 	
 	// アドレスを指定します
-	QrCode::email('foo@bar.com');
+	QrCode::email('user@example.com');
 	
 	// アドレス、件名、本文を指定します
-	QrCode::email('foo@bar.com', 'This is the subject.', 'This is the message body.');
+	QrCode::email('user@example.com', 'This is the subject.', 'This is the message body.');
 	
 	// メールの件名と本文のみを指定します
 	QrCode::email(null, 'This is the subject.', 'This is the message body.');
@@ -408,27 +384,27 @@ QRコードの生成に使われる文字コードを変更します。デフォ
 
 `generate`メソッドに渡す文字列にプレフィックスを付けることで、様々なQRコードを生成できます。
 
-	QrCode::generate('http://www.simplesoftware.io');
+	QrCode::generate('http://example.com');
 
 
 | 利用方法            | プレフィックス     | 例                                                                                                        |
 |-----------------|-------------|----------------------------------------------------------------------------------------------------------|
-| ウェブサイトURL       | http://     | http://www.simplesoftware.io                                                                             |
-| 暗号化されたウェブサイトURL | https://    | https://www.simplesoftware.io                                                                            |
-| Eメールアドレス        | mailto:     | mailto:support@simplesoftware.io                                                                         |
+| ウェブサイトURL       | http://     | http://example.com                                                                             |
+| 暗号化されたウェブサイトURL | https://    | https://example.com                                                                            |
+| Eメールアドレス        | mailto:     | mailto:user@example.com                                                                         |
 | 電話番号            | tel:        | tel:555-555-5555                                                                                         |
 | SMS             | sms:        | sms:555-555-5555                                                                                         |
 | 本文入力済みSMS       | sms:        | sms::入力済みメッセージ                                                                                           |
 | 本文・宛先入力済みSMS    | sms:        | sms:555-555-5555:入力済みメッセージ                                                                               |
 | 位置情報            | geo:        | geo:-78.400364,-85.916993                                                                                |
-| MeCard          | mecard:     | MECARD:Simple, Software;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:support@simplesoftware.io; |
+| MeCard          | mecard:     | MECARD:Example, User;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:user@example.com; |
 | VCard           | BEGIN:VCARD | [例（リンク先は英語です）](https://en.wikipedia.org/wiki/VCard)                                                      |
 | Wi-Fi           | wifi:       | wifi:WEP/WPA;SSID;PSK;Hidden(True/False)                                                                 |
 
 <a id="docs-outside-laravel"></a>
 ## Laravel外での使い方
 
-このパッケージは`Generater`クラスをインスタンス化することで、Laravelの外でも使えます。
+このパッケージは`Generator`クラスをインスタンス化することで、Laravelの外でも使えます。
 
 	use SimpleSoftwareIO\QrCode\Generator;
 

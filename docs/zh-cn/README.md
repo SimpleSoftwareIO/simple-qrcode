@@ -1,46 +1,24 @@
-[![构建状态](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode.svg?branch=master)](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode) [![最新稳定版本](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![最新版本](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/unstable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![许可](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![下载量](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+> [!IMPORTANT]
+> This guide covers Simple QrCode 4, which is retired and will receive no further releases. The package is now [defectivecode/qrcode](https://github.com/DefectiveCode/qrcode), and its documentation is at [defectivecode.com](https://www.defectivecode.com/packages/qrcode/en). The [upgrade guide](https://github.com/DefectiveCode/qrcode/blob/main/UPGRADE.md) covers the move.
 
+[![最新稳定版本](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![许可](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![下载量](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
 
-- [介绍](#docs-introduction)
-- [升级指南](#docs-upgrade)
-- [配置](#docs-configuration)
-- [简例](#docs-ideas)
-- [使用说明](#docs-usage)
-- [助手模板](#docs-helpers)
-- [QrCode 常规用法](#docs-common-usage)
-- [在Laravel外的调用方式](#docs-outside-laravel)
+#### [English](../en/README.md) | [Deutsch](../de/README.md) | [Español](../es/README.md) | [Français](../fr/README.md) | [Italiano](../it/README.md) | [Português](../pt-br/README.md) | [Русский](../ru/README.md) | [日本語](../ja/README.md) | [한국어](../kr/README.md) | [हिंदी](../hi/README.md) | [简体中文](README.md) | [العربية](../ar/README.md)
 
 <a id="docs-introduction"></a>
 ## 介绍
 Simple QrCode 是基于[Bacon/BaconQrCode](https://github.com/Bacon/BaconQrCode) 开发，适用于Laravel框架的软件包. 我们的目的是让二维码能更加便捷的使用在Laravel框架的项目里.
 
-![Example 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-1.png?raw=true) ![Example 2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-2.png?raw=true)
-
-<a id="docs-upgrade"></a>
-## 升级指南
-
-从v2版本升到v3需要将 `composer.json` 文件中版本改为 `~3`
-
-如果你需要使用 `png` 文件格式，那么你**必须**安装 `imagick` PHP扩展.
+![Example 1](../imgs/example-1.png) ![Example 2](../imgs/example-2.png)
 
 <a id="docs-configuration"></a>
 ## 配置
 
 #### Composer安装
 
-使用 `composer require simplesoftwareio/simple-qrcode "~3"` 安装软件包，
+使用 `composer require simplesoftwareio/simple-qrcode "~4"` 安装软件包。
 
-Laravel将会自动完成安装工作.
-
-#### 添加 Service Provider
-
-###### Laravel <= 5.4
-注册 `SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class` 至 `config/app.php` 的 `providers` 数组里.
-
-#### 添加 Aliases
-
-###### Laravel <= 5.4
-最后,注册 `'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class` 至 `config/app.php` 的 `aliases` 数组里.
+在启用包自动发现的 Laravel 应用中，服务提供者和 Facade 别名会自动注册。
 
 <a id="docs-ideas"></a>
 ## 简例
@@ -65,13 +43,17 @@ Laravel将会自动完成安装工作.
 ## 使用说明
 
 #### 基本使用
+以下示例在使用 Facade 时请先引入 `use SimpleSoftwareIO\QrCode\Facades\QrCode;`。
+
 使用QrCode的Generator非常方便. 多数情况下只要这样:
 
 	QrCode::generate('Make me into a QrCode!');
 
 这就能创建一个内容是:"Make me into a QrCode!" 的二维码了.
 
-#### 生成 `generate(string $data, string $filename = null)`
+![二维码示例](../imgs/make-me-into-a-qrcode.png)
+
+#### 生成 `generate(string $text, string $filename = null)`
 
 `Generate` 是用来创建二维码的方法.
 
@@ -79,7 +61,7 @@ Laravel将会自动完成安装工作.
 
 >注意:要创建二维码必须使用此方法
 
-`Generate` 默认返回一个 SVG 格式的图片文本. 你可以直接在Laravel 的 Blade页面 中使用,使用方式如下:
+`generate(string $text, string $filename = null)` 默认生成 SVG。传入非空文件名时，它会将图片写入该路径且不返回任何值。否则，只要 `Illuminate\Support\HtmlString` 类存在（即使不在 Laravel 应用中），就返回其实例；该类不存在时返回字符串。可以直接在 Blade 页面中使用：
 
 	{!! QrCode::generate('Make me into a QrCode!'); !!}
 
@@ -91,21 +73,21 @@ Laravel将会自动完成安装工作.
 
 现支持 PNG，EPS，SVG 三种格式,设置方式如下:
 
-	QrCode::format('png');  //放回PNG图片
-	QrCode::format('eps');  //放回EPS图片
-	QrCode::format('svg');  //放回SVG图片
+	QrCode::format('png')->generate('Make me into a QrCode!');  //放回PNG图片
+	QrCode::format('eps')->generate('Make me into a QrCode!');  //放回EPS图片
+	QrCode::format('svg')->generate('Make me into a QrCode!');  //放回SVG图片
 
 > 必须 `imagick` PHP扩展才能生成 `png` 图片.
 
 #### 尺寸 `size(int $size)`
 
->QrCode 的 Generator 默认返回可能最小像素单位的二维码.
+>QrCode 的 Generator 默认生成 100 像素的二维码。
 
 你可以使用 `size` 方法来设置二维码尺寸.下方是设置像素尺寸的方法:
 
 	QrCode::size(100);
 
-![200 像素](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) ![250 像素](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/250-pixels.png?raw=true)
+![200 像素](../imgs/200-pixels.png) ![250 像素](../imgs/250-pixels.png)
 
 #### 颜色  `color(int $red, int $green, int $blue, int $alpha = null)`
 
@@ -113,10 +95,10 @@ Laravel将会自动完成安装工作.
 
 颜色设置的格式必须是RGBA格式. 设置方式如下:
 
-QrCode::color(255, 0, 0); // 红色二维码
-QrCode::color(255, 0, 0, 25); //红色二维码+25%透明度
+    QrCode::color(255, 0, 0);
+    QrCode::color(255, 0, 0, 25);
 
-![红色二维码](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-qrcode.png?raw=true) ![红色透明二维码](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-25-transparent.png?raw=true)
+![红色二维码](../imgs/red-qrcode.png) ![红色透明二维码](../imgs/red-25-transparent.png)
 
 
 #### 背景颜色 `backgroundColor(int $red, int $green, int $blue, int $alpha = null)`
@@ -126,50 +108,58 @@ QrCode::color(255, 0, 0, 25); //红色二维码+25%透明度
 	QrCode::backgroundColor(255, 0, 0); // 红色背景二维码
 	QrCode::backgroundColor(255, 0, 0, 25); // 红色25%透明背景二维码
 
-![红色背景二维码](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-background.png?raw=true) ![红色透明背景二维码](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-25-transparent-background.png?raw=true)
+![红色背景二维码](../imgs/red-background.png) ![红色透明背景二维码](../imgs/red-25-transparent-background.png)
 
 #### 渐变 `gradient($startRed, $startGreen, $startBlue, $endRed, $endGreen, $endBlue, string $type)`
 
-你可以使用 `gradient` 方法设置渐变.
+你可以使用 `gradient` 方法设置渐变：
+
+    QrCode::gradient(255, 0, 0, 0, 0, 255, 'vertical')->generate('Make me into a QrCode!');
 
 支持以下渐变类型:
 
 | 类型 | 范例 |
 | --- | --- |
-| `vertical`垂直 | ![垂直](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/vertical.png?raw=true) |
-| `horizontal`水平 | ![水平](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/horizontal.png?raw=true) |
-| `diagonal`对角 | ![对角](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/diagonal.png?raw=true) |
-| `inverse_diagonal`反对角 | ![反对角](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/inverse_diagonal.png?raw=true) |
-| `radial`迳向 | ![迳向](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/radial.png?raw=true) |
+| `vertical`垂直 | ![垂直](../imgs/vertical.png) |
+| `horizontal`水平 | ![水平](../imgs/horizontal.png) |
+| `diagonal`对角 | ![对角](../imgs/diagonal.png) |
+| `inverse_diagonal`反对角 | ![反对角](../imgs/inverse_diagonal.png) |
+| `radial`迳向 | ![迳向](../imgs/radial.png) |
 
 #### 定位颜色 `eyeColor(int $eyeNumber, int $innerRed, int $innerGreen, int $innerBlue, int $outterRed = 0, int $outterGreen = 0, int $outterBlue = 0)`
 
 你可以使用 `eyeColor` 方法设置定位眼颜色.
 
+    QrCode::eyeColor(0, 255, 255, 255, 0, 0, 0)->generate('Make me into a QrCode!');
+
 | 数量 | 范例 |
 | --- | --- |
-| `0` | ![Eye 0](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-0.png?raw=true) |
-| `1` | ![Eye 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-1.png?raw=true)|
-| `2` | ![Eye 2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-2.png?raw=true) |
+| `0` | ![Eye 0](../imgs/eye-0.png) |
+| `1` | ![Eye 1](../imgs/eye-1.png)|
+| `2` | ![Eye 2](../imgs/eye-2.png) |
 
 #### 风格 `style(string $style, float $size = 0.5)`
 
 二维码风格可以轻易的使用 `square`, `dot` 或 `round`来调换. 这将改变二维码中的信息块风格. 第二个参数是设置dot'点'的大小和round的圆度.
 
-| 风格 | 范例 |
-| --- | --- |
-| `sqaure`方 | ![方](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `dot`点 | ![点](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/dot.png)|
-| `round`圆 | ![圆](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/round.png?raw=true) |
-
-#### 定位眼风格 `eyeStyle(string $style)`
-
-二维码定位眼支持2个格式, `sqaure`方 和 `circle`圆.
+    QrCode::style('dot')->generate('Make me into a QrCode!');
 
 | 风格 | 范例 |
 | --- | --- |
-| `sqaure`方 | ![方](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `circle`圆 | ![圆](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/circle-eye.png?raw=true)|
+| `square`方 | ![方](../imgs/200-pixels.png) |
+| `dot`点 | ![点](../imgs/dot.png)|
+| `round`圆 | ![圆](../imgs/round.png) |
+
+#### 定位眼风格 `eye(string $style)`
+
+二维码定位眼支持两种形状：`square` 方形和 `circle` 圆形。
+
+    QrCode::eye('circle')->generate('Make me into a QrCode!');
+
+| 风格 | 范例 |
+| --- | --- |
+| `square`方 | ![方](../imgs/200-pixels.png) |
+| `circle`圆 | ![圆](../imgs/circle-eye.png)|
 
 #### 边距 `margin(int $margin)`
 
@@ -236,30 +226,30 @@ QrCode 创建二维码时可以使用不同的编码.  默认使用 `ISO-8859-1`
  `merge` 方法可以让QrCode为生成结果加上图片.  常见的用法是在二维码上加Logo.
 
 	//生成中间有图片的二维码
-	QrCode::format('png')->merge('path-to-image.png')->generate();
+	QrCode::format('png')->errorCorrection('H')->merge('/public/path-to-image.png')->generate('Make me into a QrCode!');
 
 	//生成中间有图片的二维码,且图片占整个二维码图片的30%.
-	QrCode::format('png')->merge('path-to-image.png', .3)->generate();
+	QrCode::format('png')->merge('/public/path-to-image.png', .3)->generate('Make me into a QrCode!');
 
 	//生成中间有图片的二维码,且图片占整个二维码图片的30%.
-	QrCode::format('png')->merge('http://www.google.com/someimage.png', .3, true)->generate();
+	QrCode::format('png')->merge(public_path('path-to-image.png'), .3, true)->generate('Make me into a QrCode!');
 
 > `merge` 方法当前只支持PNG格式的图片
-> 默认使用相对于应用程序的根路径,把第三个参数设置为 `true` 就能切换到使用绝对路径
+> 只有 `base_path()` 函数存在且 `$absolute` 为 `false` 时，才会按 `base_path().$filepath` 读取文件。若希望路径相对于 Laravel 应用根目录，请以 `/` 开头，例如 `'/public/logo.png'`。其他情况下原样使用传入的路径；传入 `true` 可使用绝对路径。
 
 > 为了让二维码保持高可识别度,建议在使用 `merge` 方法时把二维码的容错级别提高. 我们推荐使用: `errorCorrection('H')`.
 
-![合并Logo](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/merged-qrcode.png?raw=true)
+![合并Logo](../imgs/merged-qrcode.png)
 
 #### 二进制合并 `(string $content, float $percentage = .2)`
 
  `mergeString` 方法与 `merge` 方法类似, 不同的是它允许你使用一个二进制的String代替图片文件. 这在使用 `Storage` 存储时,会显得很方便. 它的参数与 `merge` 类似.
 
 	//生成中间有图片的二维码
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate('Make me into a QrCode!');
 
 	//生成中间有图片的二维码,且图片占整个二维码图片的30%.
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate('Make me into a QrCode!');
 
 > 和 `merge` 方法一样,当前只支持PNG格式. 同样建议将二维码的容错级别提高.
 
@@ -283,7 +273,7 @@ QrCode 创建二维码时可以使用不同的编码.  默认使用 `ISO-8859-1`
 
 #### BitCoin比特币
 
-这个模板生成可扫描二维码的来接受比特币支付. [详情](https://bitco.in/en/developer-guide#plain-text)
+这个模板生成可扫描的比特币付款二维码。[详情](https://bitco.in/en/developer-guide#plain-text)
 
 	QrCode::BTC($address, $amount);
 
@@ -294,7 +284,7 @@ QrCode 创建二维码时可以使用不同的编码.  默认使用 `ISO-8859-1`
 	QrCode::size(500)->BTC('address', 0.0034, [
         'label' => 'my label',
         'message' => 'my message',
-        'returnAddress' => 'https://www.returnaddress.com'
+        'returnAddress' => 'https://example.com/return'
     ]);
 
 #### E-Mail
@@ -373,33 +363,33 @@ QrCode 创建二维码时可以使用不同的编码.  默认使用 `ISO-8859-1`
 > WIFI扫描目前苹果产品不支持.
 
 <a id="docs-common-usage"></a>
-##QrCode 常规用法
+## QrCode 常规用法
 
 你还能通过下面表中的前缀信息创建适合更多场合的二维码
 
-	QrCode::generate('http://www.simplesoftware.io');
+	QrCode::generate('https://example.com');
 
 
 | 使用场景 | 前缀 | 例子 |
 | --- | --- | --- |
-| 网址 | http:// | http://www.simplesoftware.io |
-| 加密网址 | https:// | https://www.simplesoftware.io |
-| E-mail 地址 | mailto: | mailto:support@simplesoftware.io |
+| 网址 | http:// | http://example.com |
+| 加密网址 | https:// | https://example.com |
+| E-mail 地址 | mailto: | mailto:user@example.com |
 | 电话号码 | tel: | tel:555-555-5555 |
 | 文字短信 | sms: | sms:555-555-5555 |
 | 文字短信内容 | sms: | sms::I am a pretyped message |
 | 文字短信同时附带手机号和短信内容 | sms: | sms:555-555-5555:I am a pretyped message |
 | 坐标 | geo: | geo:-78.400364,-85.916993 |
-| MeCard名片 | mecard: | MECARD:Simple, Software;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:support@simplesoftware.io; |
+| MeCard名片 | mecard: | MECARD:Example, User;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:user@example.com; |
 | VCard名片 | BEGIN:VCARD | [更多范例](https://en.wikipedia.org/wiki/VCard) |
 | Wifi | wifi: | wifi:WEP/WPA;SSID;PSK;Hidden(True/False) |
 
 <a id="docs-outside-laravel"></a>
-##在Laravel外的调用方式
+## 在 Laravel 外的调用方式
 
-你还可以在Laravel框架之外调用,只需要实例化 `BaconQrCodeGenerator` 类.
+在 Laravel 框架之外使用时，实例化 `Generator` 类即可。
 
-	use SimpleSoftwareIO\QrCode\BaconQrCodeGenerator;
+	use SimpleSoftwareIO\QrCode\Generator;
 
-	$qrcode = new BaconQrCodeGenerator;
+	$qrcode = new Generator;
 	$qrcode->size(500)->generate('Make a qrcode without Laravel!');

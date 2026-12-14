@@ -1,7 +1,9 @@
+> [!IMPORTANT]
+> This guide covers Simple QrCode 4, which is retired and will receive no further releases. The package is now [defectivecode/qrcode](https://github.com/DefectiveCode/qrcode), and its documentation is at [defectivecode.com](https://www.defectivecode.com/packages/qrcode/en). The [upgrade guide](https://github.com/DefectiveCode/qrcode/blob/main/UPGRADE.md) covers the move.
 
-[![Build Status](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode.svg?branch=master)](https://travis-ci.org/SimpleSoftwareIO/simple-qrcode) [![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Latest Unstable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/unstable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
+[![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode) [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
 
-#### [Deutsch](http://www.simplesoftware.io/#/docs/simple-qrcode/de) | [Español](http://www.simplesoftware.io/#/docs/simple-qrcode/es) | [Français](http://www.simplesoftware.io/#/docs/simple-qrcode/fr) | [Italiano](http://www.simplesoftware.io/#/docs/simple-qrcode/it) | [Português](http://www.simplesoftware.io/#/docs/simple-qrcode/pt-br) | [Русский](http://www.simplesoftware.io/#/docs/simple-qrcode/ru) | [日本語](http://www.simplesoftware.io/#/docs/simple-qrcode/ja) | [한국어](http://www.simplesoftware.io/#/docs/simple-qrcode/kr) | [हिंदी](http://www.simplesoftware.io/#/docs/simple-qrcode/hi) | [简体中文](http://www.simplesoftware.io/#/docs/simple-qrcode/zh-cn) | [العربية](https://www.simplesoftware.io/#/docs/simple-qrcode/ar)
+#### [English](../en/README.md) | [Deutsch](../de/README.md) | [Español](../es/README.md) | [Français](../fr/README.md) | [Italiano](../it/README.md) | [Português](../pt-br/README.md) | [Русский](../ru/README.md) | [日本語](../ja/README.md) | [한국어](../kr/README.md) | [हिंदी](../hi/README.md) | [简体中文](../zh-cn/README.md) | [العربية](../ar/README.md)
 
 <div dir="rtl">
 
@@ -9,40 +11,21 @@
 ## المقدمة
 Simple QrCode هو غلاف سهل الاستخدام لإطار عمل Laravel الشهير استنادًا إلى العمل الرائع الذي يقدمه [Bacon/BaconQrCode](https://github.com/Bacon/BaconQrCode).  أنشأنا واجهة مألوفة و سهلة التثبيت لمستخدمي لارافل
 
-![المثال 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-1.png?raw=true) ![المثال 2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/example-2.png?raw=true)
+![المثال 1](../imgs/example-1.png) ![المثال 2](../imgs/example-2.png)
 
-<a id="docs-upgrade"></a>
-## دليل الترقية
-
-قم بالترقية من V2 أو V3 عن طريق ملف `composer.json` إلى `~4`
-
-يجب تثبيت امتداد PHP الخاص بـ `imagick` إذا كنت تخطط لاستخدام تنسيق صورة` png`.
-
-
-#### v4
-
-> كان هناك خطأ  عند إنشاء 4.1.0 و السماح ل للتغيرات التي حدثت للفرع الرئيسي. دالة `generate` الآن ترجع حالة `Illluminate\Support\HtmlString` إذا كنت تستخدم لارافل.
-> إطلع على https://github.com/SimpleSoftwareIO/simple-qrcode/issues/205 لمزيد من التفاصيل
-
-
-كانت هنا مشكلة مع واجهة لارافل في الإصدار ال3 التي أحدثت بعض المشاكل في التحميل. الطريقة الوحيدة لإصلاح هذا هو الإعتماد على الإصدار الرابع من الحزمة. إذا أنت من الإصدار V2 لا يوجد اي حاجة لتغيير الكود. التغييرات الآتية فقط تشمل الإصدار الثالث V3
-
-جميع الإشارات لواجهة `QrCode` تحتاج لتغيير الآتي:
 </div>
 
-```
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-```
-
 <a id="docs-configuration"></a>
+
 <div dir="rtl">
+
 ## الإعدادات
 
 #### Composer
 
 قم بتشغيل `composer require simplesoftwareio/simple-qrcode "~4"` لإضافة الحزمة. 
 
-لارافل ستقوم تلقائيا بتنصيب الحزمة.
+في تطبيقات Laravel التي فُعّل فيها اكتشاف الحزم، يُسجَّل مزوّد الخدمة والاسم المستعار للواجهة تلقائيًا.
 
 <a id="docs-ideas"></a>
 ## أفكار بسيطة
@@ -59,6 +42,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 	</div>
 
 </div>
+
 #### تضمين QrCode
 
 ممكن ان تضمن الqrcode داخل بريد إلكتروني للسماح لمستخدميك بعمل مسح سريع على qrcode.
@@ -70,6 +54,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 	<img src="{!!$message->embedData(QrCode::format('png')->generate('Embed me into an e-mail!'), 'QrCode.png', 'image/png')!!}">
 
 </div>
+
 <a id="docs-usage"></a>
 ## الإستخدامات
 
@@ -79,7 +64,6 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 ```
 // جميع الأمثلة التالية تفترض أن واجهة Qrcode تم إستدعائها.
-// واجهة Qrcode يتم إستدعائها تلقائيا بالنسبة لمستخدمي لارافل
 
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 ```
@@ -97,9 +81,9 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 هذا سيحول الكود إلى QrCode يحمل العبارة التالية:  "Make me into a QrCode!"
 
-![Example QrCode](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/make-me-into-a-qrcode.png?raw=true)
+![Example QrCode](../imgs/make-me-into-a-qrcode.png)
 
-#### Generate `(string $data, string $filename = null)`
+#### Generate `(string $text, string $filename = null)`
 
 `Generate` تستخدم لإنشاء QrCode
 
@@ -109,7 +93,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 </div>
 
-`Generate` بشكل افتراضي سيعيد سلسلة صورة SVG. يمكنك طباعة هذا مباشرة في متصفح حديث داخل نظام Laravel's Blade باستخدام ما يلي:
+`generate` ينشئ صورة SVG افتراضيًا. إذا مُرّر اسم ملف غير فارغ، يكتب الصورة في ذلك المسار ولا يعيد قيمة. وإلا فإنه يعيد كائن `Illuminate\Support\HtmlString` متى كانت هذه الفئة موجودة، حتى خارج Laravel، أو سلسلة نصية إذا لم تكن موجودة. يمكنك عرضه مباشرة في متصفح حديث داخل نظام Laravel's Blade باستخدام ما يلي:
 
 <div dir="ltr">
 
@@ -131,9 +115,9 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 <div dir="ltr">
 
-	QrCode::format('png');  //Will return a png image
-	QrCode::format('eps');  //Will return a eps image
-	QrCode::format('svg');  //Will return a svg image
+	QrCode::format('png')->generate('Make me into a QrCode!');
+	QrCode::format('eps')->generate('Make me into a QrCode!');
+	QrCode::format('svg')->generate('Make me into a QrCode!');
 
 </div>
 
@@ -149,7 +133,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 </div>
 
-![200 Pixels](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) ![250 Pixels](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/250-pixels.png?raw=true) 
+![200 Pixels](../imgs/200-pixels.png) ![250 Pixels](../imgs/250-pixels.png)
 
 #### Color `(int $red, int $green, int $blue, int $alpha = null)`
 
@@ -160,11 +144,11 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 <div dir="ltr">
 
 	QrCode::color(255, 0, 0); // Red QrCode
-	QrCode::color(255, 0, 0, 25); //Red QrCode with 25% transparency 
+	QrCode::color(255, 0, 0, 25);
 
 </div>
 
-![Red QrCode](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-qrcode.png?raw=true) ![Red Transparent QrCode](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-25-transparent.png?raw=true)
+![Red QrCode](../imgs/red-qrcode.png) ![Red Transparent QrCode](../imgs/red-25-transparent.png)
 
 #### Background Color `(int $red, int $green, int $blue, int $alpha = null)`
 
@@ -173,11 +157,11 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 <div dir="ltr">
 
 	QrCode::backgroundColor(255, 0, 0); // Red background QrCode
-	QrCode::backgroundColor(255, 0, 0, 25); //Red background QrCode with 25% transparency 
+	QrCode::backgroundColor(255, 0, 0, 25);
 
 </div>
 
-![Red Background QrCode](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-background.png?raw=true) ![Red Transparent Background QrCode](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/red-25-transparent-background.png?raw=true)
+![Red Background QrCode](../imgs/red-background.png) ![Red Transparent Background QrCode](../imgs/red-25-transparent-background.png)
 
 #### Gradient `$startRed, $startGreen, $startBlue, $endRed, $endGreen, $endBlue, string $type)`
 
@@ -187,11 +171,11 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 | النوع | مثال |
 | --- | --- |
-| `vertical` | ![Veritcal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/vertical.png?raw=true) |
-| `horizontal` | ![Horizontal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/horizontal.png?raw=true) |
-| `diagonal` | ![Diagonal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/diagonal.png?raw=true) |
-| `inverse_diagonal` | ![Invrse Diagonal](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/inverse_diagonal.png?raw=true) |
-| `radial` | ![Radial](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/radial.png?raw=true) |
+| `vertical` | ![Veritcal](../imgs/vertical.png) |
+| `horizontal` | ![Horizontal](../imgs/horizontal.png) |
+| `diagonal` | ![Diagonal](../imgs/diagonal.png) |
+| `inverse_diagonal` | ![Invrse Diagonal](../imgs/inverse_diagonal.png) |
+| `radial` | ![Radial](../imgs/radial.png) |
 
 #### EyeColor `(int $eyeNumber, int $innerRed, int $innerGreen, int $innerBlue, int $outterRed = 0, int $outterGreen = 0, int $outterBlue = 0)`
 
@@ -205,9 +189,9 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 | رقم العين | مثال |
 | --- | --- |
-| `0` | ![Eye 0](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-0.png?raw=true) |
-| `1` | ![Eye 1](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-1.png?raw=true)|
-| `2` | ![Eye  2](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/eye-2.png?raw=true) |
+| `0` | ![Eye 0](../imgs/eye-0.png) |
+| `1` | ![Eye 1](../imgs/eye-1.png)|
+| `2` | ![Eye  2](../imgs/eye-2.png) |
 
 
 #### Style `(string $style, float $size = 0.5)`
@@ -227,9 +211,9 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 | التنسيق | مثال |
 | --- | --- |
-| `square` | ![Square](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `dot` | ![Dot](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/dot.png)|
-| `round` | ![Round](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/round.png?raw=true) |
+| `square` | ![Square](../imgs/200-pixels.png) |
+| `dot` | ![Dot](../imgs/dot.png)|
+| `round` | ![Round](../imgs/round.png) |
 
 #### Eye Style `(string $style)`
 
@@ -239,8 +223,8 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 | Style | Example |
 | --- | --- |
-| `square` | ![Square](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/200-pixels.png?raw=true) |
-| `circle` | ![Circle](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/circle-eye.png?raw=true)|
+| `square` | ![Square](../imgs/200-pixels.png) |
+| `circle` | ![Circle](../imgs/circle-eye.png)|
 
 #### Margin `(int $margin)`
 
@@ -271,7 +255,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 | Q | 25% يمكن استعادة الكلمات المشفرة. |
 | H | 30% يمكن استعادة الكلمات المشفرة. |
 
-> كلما إستخدمت نسبة تصحيح الخطأ أكثر, لكما قلت مصداقية ال Qrcode في إسترجاع البيانات المسجلة داخله
+> كلما زادت نسبة تصحيح الخطأ، أصبح رمز QrCode أكبر وقلت كمية البيانات التي يمكنه تخزينها.
 > إطلع أكثر حول [تصحيح الخطأ](https://ar.wikipedia.org/wiki/%D8%B1%D9%85%D8%B2_%D8%A7%D8%B3%D8%AA%D8%AC%D8%A7%D8%A8%D8%A9_%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9#Error_correction).
 
 
@@ -323,22 +307,22 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 <div dir="ltr">
 
 	//Generates a QrCode with an image centered in the middle.
-	QrCode::format('png')->merge('path-to-image.png')->generate();
+	QrCode::format('png')->errorCorrection('H')->merge('/public/path-to-image.png')->generate('Make me into a QrCode!');
 	
 	//Generates a QrCode with an image centered in the middle.  The inserted image takes up 30% of the QrCode.
-	QrCode::format('png')->merge('path-to-image.png', .3)->generate();
+	QrCode::format('png')->merge('/public/path-to-image.png', .3)->generate('Make me into a QrCode!');
 	
 	//Generates a QrCode with an image centered in the middle.  The inserted image takes up 30% of the QrCode.
-	QrCode::format('png')->merge('http://www.google.com/someimage.png', .3, true)->generate();
+	QrCode::format('png')->merge(public_path('path-to-image.png'), .3, true)->generate('Make me into a QrCode!');
 
 </div>
 
 > دالة "merge" تدعم PNG فقط في الوقت الحالي.
-> يعد مسار الملف نسبيًا لمسار التطبيق الأساسي إذا تم تعيين`$absolute`  على `false`. غيّر هذا المتغير إلى `true` لاستخدام المسارات المطلقة.
+> إذا كانت الدالة `base_path()` متاحة وكانت قيمة `$absolute` هي `false`، يقرأ `merge` الملف من `base_path().$filepath`؛ ابدأ المسار بشرطة مائلة مثل `'/public/logo.png'` ليكون نسبيًا إلى مسار تطبيق Laravel الأساسي. في غير ذلك، يُستخدم المسار المُمرّر دون تغيير.
 
 > يجب عليك استعمال نسبة الإرتفاع ل تصحيح الخطأ عندما تستعمل دالة `merge` للتأكد أن ال Qrcode باقي سهل القراءة. نوصي باستخدام `errorCorrection('H')`.
 
-![Merged Logo](https://raw.githubusercontent.com/SimpleSoftwareIO/simple-qrcode/master/docs/imgs/merged-qrcode.png?raw=true)
+![Merged Logo](../imgs/merged-qrcode.png)
 
 #### Merge Binary String `(string $content, float $percentage = .2)`
 
@@ -347,10 +331,10 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 <div dir="ltr">
 
 	//Generates a QrCode with an image centered in the middle.
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'))->generate('Make me into a QrCode!');
 	
 	//Generates a QrCode with an image centered in the middle.  The inserted image takes up 30% of the QrCode.
-	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate();
+	QrCode::format('png')->mergeString(Storage::get('path/to/image.png'), .3)->generate('Make me into a QrCode!');
 
 </div>
 >كما هو الحال مع استدعاء `merge` العادي ، يتم دعم PNG فقط في الوقت الحالي. الأمر نفسه ينطبق على تصحيح الخطأ ، ويوصى بالمستويات العالية.
@@ -383,8 +367,6 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 #### بيتكوين
 
-This helper generates a scannable bitcoin to send payments.  [More information](https://bitco.in/en/developer-guide#plain-text)
-
 هاته الدالة المساعدة تقوم  بعمل إنشاء عملة بيتكوين قابلة للمسح لإرسال مدفوعات.  [لمزيد من المعلومات أضغط على الرابط](https://bitco.in/en/developer-guide#plain-text)
 
 <div dir="ltr">
@@ -398,7 +380,7 @@ This helper generates a scannable bitcoin to send payments.  [More information](
 	QrCode::size(500)->BTC('address', 0.0034, [
         'label' => 'my label',
         'message' => 'my message',
-        'returnAddress' => 'https://www.returnaddress.com'
+        'returnAddress' => 'https://example.com/return'
     ]);
 
 </div>
@@ -412,10 +394,10 @@ This helper generates a scannable bitcoin to send payments.  [More information](
 	QrCode::email($to, $subject, $body);
 	
 	//Fills in the to address
-	QrCode::email('foo@bar.com');
+	QrCode::email('user@example.com');
 	
 	//Fills in the to address, subject, and body of an e-mail.
-	QrCode::email('foo@bar.com', 'This is the subject.', 'This is the message body.');
+	QrCode::email('user@example.com', 'This is the subject.', 'This is the message body.');
 	
 	//Fills in just the subject and body of an e-mail.
 	QrCode::email(null, 'This is the subject.', 'This is the message body.');
@@ -506,21 +488,21 @@ This helper generates a scannable bitcoin to send payments.  [More information](
 
 <div dir="ltr">
 
-	QrCode::generate('http://www.simplesoftware.io');
+	QrCode::generate('http://example.com');
 
 </div>
 
 | الإستعمال | الإختصار | مثال |
 | --- | --- | --- |
-| رابط موقع إلكتروني | http:// | http://www.simplesoftware.io |
-| عنوان URL آخمن | https:// | https://www.simplesoftware.io |
-| بريد إلكتروني | mailto: | mailto:support@simplesoftware.io |
+| رابط موقع إلكتروني | http:// | http://example.com |
+| عنوان URL آخمن | https:// | https://example.com |
+| بريد إلكتروني | mailto: | mailto:user@example.com |
 | رقم هاتف | tel: | tel:555-555-5555 |
 | رسالة نصية (SMS) | sms: | sms:555-555-5555 |
 | رسالة نصية (SMS) مع رسالة مكتوبة مسبقًا | sms: | sms::I am a pretyped message |
 | رسالة نصية (SMS) مع رسالة ورقم مكتوب مسبقًا | sms: | sms:555-555-5555:I am a pretyped message |
 | العنوان الجغرافي | geo: | geo:-78.400364,-85.916993 |
-| MeCard | mecard: | MECARD:Simple, Software;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:support@simplesoftware.io; |
+| MeCard | mecard: | MECARD:Example, User;Some Address, Somewhere, 20430;TEL:555-555-5555;EMAIL:user@example.com; |
 | VCard | BEGIN:VCARD | [See Examples](https://en.wikipedia.org/wiki/VCard) |
 | الوايفاي | wifi: | wifi:WEP/WPA;SSID;PSK;Hidden(True/False) |
 
