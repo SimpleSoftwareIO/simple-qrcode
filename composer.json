@@ -2,7 +2,7 @@
     "name": "simplesoftwareio/simple-qrcode",
     "description": "Simple QrCode is a QR code generator made for Laravel.",
     "keywords": ["qrcode", "laravel", "simple", "generator", "wrapper"],
-    "homepage": "https://github.com/SimpleSoftwareIO/simple-qrcode/blob/develop/docs/en/README.md",
+    "homepage": "https://www.defectivecode.com/packages/qrcode/en",
     "license" : "MIT",
     "authors": [
         {

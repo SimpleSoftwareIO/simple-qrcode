@@ -1,6 +1,9 @@
 Simple QrCode
 ========================
 
+> [!IMPORTANT]
+> Simple QrCode has moved. It is now [defectivecode/qrcode](https://github.com/DefectiveCode/qrcode), with documentation at [defectivecode.com](https://www.defectivecode.com/packages/qrcode/en). This package will receive no further releases. Version 4 stays installable, and the [upgrade guide](https://github.com/DefectiveCode/qrcode/blob/main/UPGRADE.md) covers the move.
+
 [![Latest Stable Version](https://poser.pugx.org/simplesoftwareio/simple-qrcode/v/stable.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
 [![License](https://poser.pugx.org/simplesoftwareio/simple-qrcode/license.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
 [![Total Downloads](https://poser.pugx.org/simplesoftwareio/simple-qrcode/downloads.svg)](https://packagist.org/packages/simplesoftwareio/simple-qrcode)
@@ -12,7 +15,7 @@ Simple QrCode is an easy to use wrapper for the popular Laravel framework based 
 
 ## Official Documentation
 
-[Read the documentation](docs/en/README.md).
+The current documentation is at [defectivecode.com](https://www.defectivecode.com/packages/qrcode/en). The [version 4 guide](docs/en/README.md) stays in this repository.
 
 ## Examples
 
@@ -20,7 +23,7 @@ Simple QrCode is an easy to use wrapper for the popular Laravel framework based 
 
 ## Contributing
 
-Please submit all issues and pull requests to the [simplesoftwareio/simple-qrcode](https://github.com/simplesoftwareio/simple-qrcode) repository on the develop branch!
+This repository is retired. Please submit issues and pull requests to [DefectiveCode/qrcode](https://github.com/DefectiveCode/qrcode).
 
 ## License
 
